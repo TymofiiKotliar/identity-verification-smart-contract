@@ -1,0 +1,479 @@
+{
+	"compiler": {
+		"version": "0.8.31+commit.fd3a2265"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "tokenContract",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					}
+				],
+				"name": "OwnableInvalidOwner",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "OwnableUnauthorizedAccount",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "orgAddr",
+						"type": "address"
+					}
+				],
+				"name": "OrgDeactivated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "orgAddr",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "name",
+						"type": "string"
+					},
+					{
+						"indexed": false,
+						"internalType": "enum IdentityRegistry.OrgRole",
+						"name": "role",
+						"type": "uint8"
+					}
+				],
+				"name": "OrgRegistered",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "orgAddr",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "enum IdentityRegistry.OrgRole",
+						"name": "newRole",
+						"type": "uint8"
+					}
+				],
+				"name": "OrgRoleUpdated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "orgAddr",
+						"type": "address"
+					}
+				],
+				"name": "deactivateOrg",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getAllOrgs",
+				"outputs": [
+					{
+						"internalType": "address[]",
+						"name": "",
+						"type": "address[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "orgAddr",
+						"type": "address"
+					}
+				],
+				"name": "getOrg",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "address",
+								"name": "addr",
+								"type": "address"
+							},
+							{
+								"internalType": "string",
+								"name": "name",
+								"type": "string"
+							},
+							{
+								"internalType": "enum IdentityRegistry.OrgRole",
+								"name": "role",
+								"type": "uint8"
+							},
+							{
+								"internalType": "bool",
+								"name": "active",
+								"type": "bool"
+							},
+							{
+								"internalType": "uint256",
+								"name": "registeredAt",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct IdentityRegistry.Organisation",
+						"name": "",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "enum IdentityRegistry.OrgRole",
+						"name": "role",
+						"type": "uint8"
+					}
+				],
+				"name": "getOrgsByRole",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "address",
+								"name": "addr",
+								"type": "address"
+							},
+							{
+								"internalType": "string",
+								"name": "name",
+								"type": "string"
+							},
+							{
+								"internalType": "enum IdentityRegistry.OrgRole",
+								"name": "role",
+								"type": "uint8"
+							},
+							{
+								"internalType": "bool",
+								"name": "active",
+								"type": "bool"
+							},
+							{
+								"internalType": "uint256",
+								"name": "registeredAt",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct IdentityRegistry.Organisation[]",
+						"name": "",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "identityToken",
+				"outputs": [
+					{
+						"internalType": "contract IdentityToken",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "orgAddr",
+						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "name",
+						"type": "string"
+					},
+					{
+						"internalType": "enum IdentityRegistry.OrgRole",
+						"name": "role",
+						"type": "uint8"
+					}
+				],
+				"name": "registerOrg",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "renounceOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "orgAddr",
+						"type": "address"
+					},
+					{
+						"internalType": "enum IdentityRegistry.OrgRole",
+						"name": "newRole",
+						"type": "uint8"
+					}
+				],
+				"name": "updateOrgRole",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"errors": {
+				"OwnableInvalidOwner(address)": [
+					{
+						"details": "The owner is not a valid owner account. (eg. `address(0)`)"
+					}
+				],
+				"OwnableUnauthorizedAccount(address)": [
+					{
+						"details": "The caller account is not authorized to perform an operation."
+					}
+				]
+			},
+			"kind": "dev",
+			"methods": {
+				"constructor": {
+					"params": {
+						"tokenContract": "Address of the already-deployed IdentityToken contract. NOTE: The IdentityToken must grant DEFAULT_ADMIN_ROLE to this registry's address after deployment so it can manage roles on the token contract."
+					}
+				},
+				"owner()": {
+					"details": "Returns the address of the current owner."
+				},
+				"registerOrg(address,string,uint8)": {
+					"params": {
+						"name": "Human-readable name (stored in contract storage as a string).",
+						"orgAddr": "Wallet/contract address of the organisation.",
+						"role": "Issuer, Verifier, or Both."
+					}
+				},
+				"renounceOwnership()": {
+					"details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+				},
+				"transferOwnership(address)": {
+					"details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+				}
+			},
+			"title": "IdentityRegistry",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"deactivateOrg(address)": {
+					"notice": "Deactivate an organisation and revoke its roles. STORAGE WRITE via storage reference:   `Organisation storage org` points directly into _orgs[orgAddr].   Only `active` and `role` fields are updated — cheaper than rewriting the whole struct."
+				},
+				"getAllOrgs()": {
+					"notice": "Return all registered organisation addresses. MEMORY ARRAY: We allocate a fixed-size memory array, then iterate over the storage array _orgAddresses to copy values in. This pattern avoids returning a storage pointer (not allowed externally)."
+				},
+				"getOrg(address)": {
+					"notice": "Return details of a registered organisation.         Returns a memory copy — no state is modified."
+				},
+				"getOrgsByRole(uint8)": {
+					"notice": "Return only active organisations with a given role. TWO-PASS PATTERN (common in Solidity when final size is unknown):   Pass 1 — count matching orgs (to know how big to make the memory array).   Pass 2 — fill the memory array.   This avoids dynamic resizing, which is expensive in Solidity."
+				},
+				"registerOrg(address,string,uint8)": {
+					"notice": "Register a new organisation and grant it the appropriate role(s)         on the IdentityToken contract. STORAGE WRITE: writes a full Organisation struct into _orgs mapping, then pushes the address into the _orgAddresses array."
+				},
+				"updateOrgRole(address,uint8)": {
+					"notice": "Update an organisation's role (e.g. promote Verifier to Both). STORAGE READ + WRITE:   We first load a memory copy to read the old role cleanly,   then use a storage reference to update only the `role` field."
+				}
+			},
+			"notice": "Manages the network of organisations that interact with IdentityToken.         Acts as the top-level admin: registers issuers and verifiers,         and provides a single entry point for cross-org queries. Relationship to IdentityToken:   IdentityToken  → the ledger (stores tokens, enforces rules)   IdentityRegistry → the directory (who is a trusted org, what is their role) This contract holds a reference to a deployed IdentityToken and calls its AccessControl functions to grant/revoke roles on behalf of the network.",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/IdentityRegistry.sol": "IdentityRegistry"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"@openzeppelin/contracts/access/AccessControl.sol": {
+			"keccak256": "0x4686ec784d75f95beaf2bf5b5f26e5f946d4c864aaee9c3c62bdc18381f5e017",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://26710ca191913f3c9df542079c4a6dcff02968e92d4f7357daefef9fbe72a19c",
+				"dweb:/ipfs/QmanHbeWuBbVEqXySHa1zhm2rExjYpChDBubBaJNTCa2JB"
+			]
+		},
+		"@openzeppelin/contracts/access/IAccessControl.sol": {
+			"keccak256": "0xbff9f59c84e5337689161ce7641c0ef8e872d6a7536fbc1f5133f128887aba3c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b308f882e796f7b79c9502deacb0a62983035c6f6f4e962b319ba6a1f4a77d3d",
+				"dweb:/ipfs/QmaWCW7ahEQqFjwhSUhV7Ae7WhfNvzSpE7DQ58hvEooqPL"
+			]
+		},
+		"@openzeppelin/contracts/access/Ownable.sol": {
+			"keccak256": "0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8ed324d3920bb545059d66ab97d43e43ee85fd3bd52e03e401f020afb0b120f6",
+				"dweb:/ipfs/QmfEckWLmZkDDcoWrkEvMWhms66xwTLff9DDhegYpvHo1a"
+			]
+		},
+		"@openzeppelin/contracts/utils/Context.sol": {
+			"keccak256": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://6a708e8a5bdb1011c2c381c9a5cfd8a9a956d7d0a9dc1bd8bcdaf52f76ef2f12",
+				"dweb:/ipfs/Qmax9WHBnVsZP46ZxEMNRQpLQnrdE4dK8LehML1Py8FowF"
+			]
+		},
+		"@openzeppelin/contracts/utils/Pausable.sol": {
+			"keccak256": "0xdb484371dfbb848cb6f5d70464e9ac9b2900e4164ead76bbce4fef0b44bcc68f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f9d6f6f6600a2bec622f699081b58350873b5e63ce05464d17d674a290bb8a7c",
+				"dweb:/ipfs/QmQKVzSQY1PM3Bid4QhgVVZyx6B4Jx7XgaQzLKHj38vJz8"
+			]
+		},
+		"@openzeppelin/contracts/utils/introspection/ERC165.sol": {
+			"keccak256": "0x2d9dc2fe26180f74c11c13663647d38e259e45f95eb88f57b61d2160b0109d3e",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://81233d1f98060113d9922180bb0f14f8335856fe9f339134b09335e9f678c377",
+				"dweb:/ipfs/QmWh6R35SarhAn4z2wH8SU456jJSYL2FgucfTFgbHJJN4E"
+			]
+		},
+		"@openzeppelin/contracts/utils/introspection/IERC165.sol": {
+			"keccak256": "0x8891738ffe910f0cf2da09566928589bf5d63f4524dd734fd9cedbac3274dd5c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://971f954442df5c2ef5b5ebf1eb245d7105d9fbacc7386ee5c796df1d45b21617",
+				"dweb:/ipfs/QmadRjHbkicwqwwh61raUEapaVEtaLMcYbQZWs9gUkgj3u"
+			]
+		},
+		"contracts/IdentityRegistry.sol": {
+			"keccak256": "0x08477cad725dcab6bf9892010b5465071f05426ba512df5252d7386e4e88bf90",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://2f960917434b11e7624546b0af6ef46543974dc62987f3baa1936e53eeb3da3f",
+				"dweb:/ipfs/QmecetmgSHK4KmVzKMhUKELigyQcVFptdPmjf5AqJPdcdb"
+			]
+		},
+		"contracts/IdentityToken.sol": {
+			"keccak256": "0xc6158930e7ccb71a2c3db0bf7744757519a0ab74f60a7d4cfd2e618b3e549bb3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://300c6be0208834e2e0d6b4bba939d37d7a0a49c564f346d84e685b52dbd5f397",
+				"dweb:/ipfs/QmXBmZDrDvygTxToYQ3rZKit6jAgC3rydLMdAdQLL8HBCU"
+			]
+		}
+	},
+	"version": 1
+}
